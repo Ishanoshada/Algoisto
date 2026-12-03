@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algoisto"
+version = "1.0.0"
+description = "CRDTs, sync, and a deterministic chaos simulator — the local-first stack in pure Python."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "K.A. Ishan Oshada", email = "ic31908@gmail.com" }]
+keywords = ["crdt", "local-first", "offline-first", "sync", "distributed", "algorithms"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+algoisto = "algoisto.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["algoisto*"]
+
+[tool.setuptools.package-data]
+algoisto = ["py.typed"]
