@@ -2,6 +2,8 @@
 
 **CRDTs, sync, and a deterministic chaos simulator — the local-first stack in pure Python.**
 
+Current version: **2.0.0**
+
 `algoisto` provides the building blocks for applications that work offline and converge after replicas reconnect:
 
 - `Register`: last-writer-wins register
@@ -110,7 +112,7 @@ position. Tombstones keep deleted anchor elements available for resolution;
 the anchor's element must have been received by the replica resolving it.
 
 ```python
-from algoisto import Text
+from algoisto import Text, TextAnchor
 
 document = Text("alice")
 document.append("hello world")
@@ -143,6 +145,29 @@ algoisto version
 ```
 
 The demo runs a seeded edit workload through a hostile in-process network and reports whether replicas converge.
+
+## Examples
+
+Ten runnable scripts are available in [`examples/`](./examples/):
+
+| Script | Demonstrates |
+|---|---|
+| `01_crdt_primitives.py` | Register, counter, and set basics |
+| `02_text_editing.py` | Append, replace, and text edits |
+| `03_offline_replicas.py` | Editing on disconnected replicas and syncing |
+| `04_concurrent_registers.py` | Deterministic register conflict resolution |
+| `05_observed_remove_set.py` | Concurrent additions with observed-remove semantics |
+| `06_counter_merge.py` | Merging independent counter updates |
+| `07_collaborative_text.py` | Merging concurrent text edits |
+| `08_snapshot_roundtrip.py` | Saving and restoring a replica snapshot as JSON |
+| `09_seeded_network_chaos.py` | Reproducible lossy, reordered network delivery |
+| `10_stable_cursor.py` | Persisting and resolving a cursor anchor through edits |
+
+Run any example from the repository root:
+
+```bash
+python examples/03_offline_replicas.py
+```
 
 ## API overview
 

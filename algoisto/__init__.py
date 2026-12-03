@@ -5,7 +5,7 @@ from .crdt import Counter, ORSet, Register, Text, TextAnchor
 from .hub import Hub
 from .replica import Replica
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 __all__ = [
     "Register",
