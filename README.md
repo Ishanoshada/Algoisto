@@ -1,4 +1,4 @@
-# algoisto
+# Algoisto
 
 **CRDTs, sync, and a deterministic chaos simulator — the local-first stack in pure Python.**
 
@@ -185,3 +185,5 @@ python examples/03_offline_replicas.py
 ## Why algoisto
 
 The package name combines "algo" and "isto". It is a small, dependency-free toolkit for the algorithms behind local-first software: state convergence, synchronization, and deterministic distributed-system testing.
+
+![Views](https://dynamic-repo-badges.vercel.app/svg/count/7/Repository%20Views/algoisto)
